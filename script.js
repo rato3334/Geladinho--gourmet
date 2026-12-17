@@ -58,27 +58,45 @@ const addressInput=document.getElementById('address');
 addressInput.addEventListener('input',()=>{if(deliveryQuote)invalidateDeliveryQuote();});
 const payment=document.getElementById('payment');
 payment.addEventListener('change',()=>document.getElementById('change-wrap').classList.toggle('hidden',payment.value!=='Dinheiro'));
-async function geocodeAddress(query,preferPassare=false){
-  const url='https://photon.komoot.io/api/?q='+encodeURIComponent(query)+'&limit=8&lang=pt';
-  const response=await fetch(url,{headers:{Accept:'application/json'}});
+async function fetchWithTimeout(url, options={}, timeoutMs=12000){
+  const controller=new AbortController();
+  const timer=window.setTimeout(()=>controller.abort(),timeoutMs);
+  try{return await fetch(url,{...options,signal:controller.signal});}
+  catch(error){
+    if(error.name==='AbortError')throw new Error('O serviço de mapas demorou demais. Tente novamente.');
+    throw error;
+  }finally{window.clearTimeout(timer);}
+}
+async function geocodeAddress(query,{requirePassare=false}={}){
+  const url='https://photon.komoot.io/api/?q='+encodeURIComponent(query)+'&limit=10&lang=pt';
+  const response=await fetchWithTimeout(url,{headers:{Accept:'application/json'}});
   if(!response.ok)throw new Error('O serviço de busca de endereços está indisponível.');
   const data=await response.json();
   const features=(data.features||[]).filter(f=>{
     const p=f.properties||{};
-    const text=[p.city,p.county,p.state,p.country,p.name,p.district].filter(Boolean).join(' ').toLowerCase();
-    return text.includes('fortaleza')||text.includes('ceará')||text.includes('ceara');
+    const text=[p.city,p.county,p.state,p.country,p.name,p.district,p.street].filter(Boolean).join(' ').toLowerCase();
+    return (text.includes('fortaleza')||text.includes('ceará')||text.includes('ceara')) &&
+      (!p.country||p.country.toLowerCase().includes('brasil'));
   });
   if(!features.length)throw new Error('Não encontrei esse endereço em Fortaleza. Confira rua, número e bairro.');
-  if(preferPassare){
-    const passare=features.find(f=>JSON.stringify(f.properties||{}).toLowerCase().includes('passaré')||JSON.stringify(f.properties||{}).toLowerCase().includes('passare'));
-    if(passare)return passare.geometry.coordinates;
+  if(requirePassare){
+    const origin=features.find(f=>{
+      const p=f.properties||{};
+      const text=[p.name,p.street,p.district,p.suburb,p.locality].filter(Boolean).join(' ').toLowerCase();
+      return text.includes('passaré')||text.includes('passare');
+    });
+    if(!origin)throw new Error('Não consegui confirmar o ponto de partida no Passaré. A entrega precisa ser conferida manualmente pelo WhatsApp para evitar uma taxa errada.');
+    return origin.geometry.coordinates;
   }
-  const selected=features[0];
-  return selected.geometry.coordinates;
+  const best=features.find(f=>{
+    const p=f.properties||{};
+    return Boolean(p.street)&&Boolean(p.housenumber);
+  })||features[0];
+  return best.geometry.coordinates;
 }
 async function getOrigin(){
   if(originCoordinates)return originCoordinates;
-  originCoordinates=await geocodeAddress(STORE_ADDRESS,true);
+  originCoordinates=await geocodeAddress(STORE_ADDRESS,{requirePassare:true});
   return originCoordinates;
 }
 async function calculateDelivery(){
@@ -96,7 +114,7 @@ async function calculateDelivery(){
       getOrigin(),
       geocodeAddress(destinationText+', Fortaleza, Ceará, Brasil')
     ]);
-    const routeResponse=await fetch('https://valhalla1.openstreetmap.de/route',{
+    const routeResponse=await fetchWithTimeout('https://valhalla1.openstreetmap.de/route',{
       method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({
         locations:[{lon:origin[0],lat:origin[1]},{lon:destination[0],lat:destination[1]}],
