@@ -1,5 +1,6 @@
 'use strict';
 const WHATSAPP_NUMBER='5585984142009';
+const PIX_PAYLOAD='00020126450014BR.GOV.BCB.PIX0123elias123games@gmail.com5204000053039865802BR5925Joselina Isidorio Andrade6009SAO PAULO62140510kS5S6tkXoe6304A690';
 const cart=new Map();
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const countEl=document.getElementById('cart-count');
@@ -35,7 +36,21 @@ document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>
  window.setTimeout(()=>{btn.textContent=original;btn.classList.remove('added');},1000);
 }));
 const payment=document.getElementById('payment');
-payment.addEventListener('change',()=>document.getElementById('change-wrap').classList.toggle('hidden',payment.value!=='Dinheiro'));
+function renderPixPanel(){
+ const panel=document.getElementById('pix-panel');
+ const show=payment.value==='PixSite';
+ panel.classList.toggle('hidden',!show);
+ document.getElementById('change-wrap').classList.toggle('hidden',payment.value!=='Dinheiro');
+ if(show&&!document.getElementById('pix-qr').hasChildNodes()&&window.QRCode){
+  new QRCode(document.getElementById('pix-qr'),{text:PIX_PAYLOAD,width:220,height:220,colorDark:'#241b25',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+ }
+}
+payment.addEventListener('change',renderPixPanel);
+document.getElementById('copy-pix').addEventListener('click',async()=>{
+ const status=document.getElementById('pix-copy-status');
+ try{await navigator.clipboard.writeText(PIX_PAYLOAD);status.textContent='Código Pix copiado!';}
+ catch{status.textContent='Não foi possível copiar automaticamente. Tente novamente ou peça o código pelo WhatsApp.';}
+});
 document.getElementById('order-form').addEventListener('submit',event=>{
  event.preventDefault();const error=document.getElementById('form-error');error.textContent='';
  if(!cart.size){error.textContent='Adicione pelo menos um produto ao carrinho.';return;}
@@ -47,7 +62,7 @@ document.getElementById('order-form').addEventListener('submit',event=>{
  const lines=[...cart.entries()].map(([product,item])=>'• '+item.qty+'x '+product+': '+money(item.qty*item.price));
  const change=document.getElementById('change').value.trim();
  const notes=document.getElementById('notes').value.trim();
- const message=['Olá! Quero fazer um pedido no Geladinho Gourmet:','',...lines,'','Subtotal dos produtos: '+money(subtotal),'Entrega: combinar valor e prazo pelo WhatsApp.','','Nome: '+name,'Endereço de entrega: '+address,'Pagamento: '+method,method==='Dinheiro'&&change?'Troco para: '+change:'',notes?'Observação: '+notes:'','','Por favor, confirme a disponibilidade, a taxa de entrega e o total final.'].filter(Boolean).join('\n');
+ const message=['Olá! Quero fazer um pedido no Geladinho Gourmet:','',...lines,'','Subtotal dos produtos: '+money(subtotal),'Entrega: combinar valor e prazo pelo WhatsApp.','','Nome: '+name,'Endereço de entrega: '+address,'Pagamento: '+(method==='PixSite'?'Pix pelo QR Code do site':method==='PixWhatsApp'?'Pix pelo WhatsApp':'Dinheiro'),method==='Dinheiro'&&change?'Troco para: '+change:'',notes?'Observação: '+notes:'','','Por favor, confirme a disponibilidade, a taxa de entrega e o total final.',method==='PixSite'?'Vou pagar pelo QR Code Pix exibido no site após confirmar o total.':method==='PixWhatsApp'?'Por favor, envie os dados Pix por aqui.':''].filter(Boolean).join('\n');
  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 });
 const observer=('IntersectionObserver' in window)?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12}):null;
