@@ -3,62 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6b3d2e">
-  <meta name="description" content="Geladinhos caseiros e cremosos. Escolha seus sabores e peça pelo WhatsApp.">
-  <title>Geladinho Gourmet | Um carinho geladinho</title>
+  <meta name="theme-color" content="#54244f">
+  <meta name="description" content="Geladinhos Gourmet artesanais no Passaré, Fortaleza. Escolha seus sabores e faça seu pedido pelo WhatsApp.">
+  <meta property="og:title" content="Geladinho Gourmet | Sabor de verdade">
+  <meta property="og:description" content="Geladinhos cremosos feitos com carinho. Peça pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <title>Geladinho Gourmet | Sabor de verdade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/geladinhos-cardapio.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#"><span class="brand-mark">❄</span><span>Geladinho <b>Gourmet</b></span></a>
-    <a class="cart-link" href="#pedido">Meu pedido <span id="cart-count">0</span></a>
+    <a class="brand" href="#inicio" aria-label="Geladinho Gourmet - início"><span class="brand-mark">❄</span><span>Geladinho <b>Gourmet</b></span></a>
+    <nav class="nav" aria-label="Navegação principal"><a href="#sabores">Cardápio</a><a href="#sobre">Por que escolher?</a></nav>
+    <a class="cart-link" href="#pedido">Meu pedido <span id="cart-count" aria-live="polite">0</span></a>
   </header>
-  <main>
+  <main id="inicio">
     <section class="hero">
-      <div class="hero-sparkle sparkle-one">✦</div><div class="hero-sparkle sparkle-two">❄</div><div class="hero-sparkle sparkle-three">✧</div>
-      <p class="eyebrow">✨ FEITO COM CARINHO • BEM GELADINHO ✨</p>
-      <h1>Seu momento doce<br><em>merece um geladinho.</em></h1>
-      <p>Sabores caseiros, cremosos e feitos com carinho. Escolha seus favoritos e peça sem complicação pelo WhatsApp.</p>
-      <a class="primary hero-cta" href="#sabores">Escolher meus sabores <span>↓</span></a>
-      <div class="hero-note"><span>❄</span> Cremoso de verdade <i>•</i> <span>♡</span> Feito com carinho</div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> FEITO NO PASSARÉ • FORTALEZA</p>
+        <h1>Um refresco gostoso.<br><em>Um sabor que fica.</em></h1>
+        <p>Geladinhos cremosos, preparados com carinho para deixar seu dia mais leve. Escolha seus sabores e peça direto pelo WhatsApp.</p>
+        <a class="primary hero-cta" href="#sabores">Ver sabores <span>↓</span></a>
+        <div class="hero-points"><span>✦ Produção caseira</span><span>✦ Entrega em Fortaleza</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Seleção de geladinhos gourmet">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-photo"></div>
+        <span class="hero-sticker">Feito com<br><b>carinho ♡</b></span>
+        <span class="hero-sparkle">✳</span>
+      </div>
+    </section>
+    <section class="benefits" id="sobre">
+      <div><span class="benefit-icon">♡</span><p><b>Feito com carinho</b><small>Produção caseira</small></p></div>
+      <div><span class="benefit-icon">❄</span><p><b>Bem geladinho</b><small>Perfeito para refrescar</small></p></div>
+      <div><span class="benefit-icon">✓</span><p><b>Pedido fácil</b><small>Direto pelo WhatsApp</small></p></div>
     </section>
     <section class="products section" id="sabores">
-      <div class="section-head"><div><p class="eyebrow">NOSSO CARDÁPIO</p><h2>Qual vai ser o seu? 😍</h2></div><p class="muted">8 sabores para deixar seu dia mais gostoso 🍧</p></div>
+      <div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU FAVORITO</p><h2>Nosso cardápio</h2><p class="section-sub">Sabores simples, gostosos e feitos para matar a vontade.</p></div><span class="menu-count">08 sabores</span></div>
       <div class="grid">
-        <article class="product reveal"><div class="product-art chocolate"><span>🍫</span><small>MAIS PEDIDO</small></div><div class="product-info"><div><h3>Chocolate</h3><p>Clássico e cremoso</p></div><b>R$ 5,00</b></div><button class="add" data-name="Chocolate" data-price="5">Adicionar ao pedido <span>+</span></button></article>
-        <article class="product reveal"><div class="product-art morango"><span>🍓</span></div><div class="product-info"><div><h3>Morango</h3><p>Docinho e refrescante</p></div><b>R$ 5,00</b></div><button class="add" data-name="Morango" data-price="5">Adicionar ao pedido <span>+</span></button></article>
-        <article class="product reveal"><div class="product-art coco"><span>🥥</span></div><div class="product-info"><div><h3>Coco</h3><p>Suave e tropical</p></div><b>R$ 5,00</b></div><button class="add" data-name="Coco" data-price="5">Adicionar ao pedido <span>+</span></button></article>
-        <article class="product reveal"><div class="product-art ninho"><span>🥛</span></div><div class="product-info"><div><h3>Ninho cremoso</h3><p>Queridinho da casa</p></div><b>R$ 6,00</b></div><button class="add" data-name="Ninho cremoso" data-price="6">Adicionar ao pedido <span>+</span></button></article>
-        <article class="product reveal"><div class="product-art maracuja"><span>🍋</span></div><div class="product-info"><div><h3>Maracujá</h3><p>Azinho na medida certa</p></div><b>R$ 5,00</b></div><button class="add" data-name="Maracujá" data-price="5">Adicionar ao pedido <span>+</span></button></article>
-        <article class="product reveal"><div class="product-art limao"><span>🍋</span></div><div class="product-info"><div><h3>Limão</h3><p>Leve e refrescante</p></div><b>R$ 5,00</b></div><button class="add" data-name="Limão" data-price="5">Adicionar ao pedido <span>+</span></button></article>
-        <article class="product reveal"><div class="product-art pacoca"><span>🥜</span></div><div class="product-info"><div><h3>Paçoca</h3><p>Sabor de festa junina</p></div><b>R$ 6,00</b></div><button class="add" data-name="Paçoca" data-price="6">Adicionar ao pedido <span>+</span></button></article>
-        <article class="product reveal"><div class="product-art doce-leite"><span>🍮</span></div><div class="product-info"><div><h3>Doce de leite</h3><p>Docinho e bem cremoso</p></div><b>R$ 6,00</b></div><button class="add" data-name="Doce de leite" data-price="6">Adicionar ao pedido <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art chocolate" role="img" aria-label="Geladinho de chocolate"><span>🍫</span><small>CLÁSSICO</small></div><div class="product-info"><div><h3>Chocolate</h3><p>Cremoso e irresistível</p></div><b>R$ 5,00</b></div><button class="add" data-name="Chocolate" data-price="5">Adicionar <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art morango" role="img" aria-label="Geladinho de morango"><span>🍓</span></div><div class="product-info"><div><h3>Morango</h3><p>Docinho e frutado</p></div><b>R$ 5,00</b></div><button class="add" data-name="Morango" data-price="5">Adicionar <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art coco" role="img" aria-label="Geladinho de coco"><span>🥥</span></div><div class="product-info"><div><h3>Coco</h3><p>Suave e tropical</p></div><b>R$ 5,00</b></div><button class="add" data-name="Coco" data-price="5">Adicionar <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art ninho" role="img" aria-label="Geladinho de leite em pó"><span>🥛</span></div><div class="product-info"><div><h3>Ninho cremoso</h3><p>Leite em pó bem cremoso</p></div><b>R$ 6,00</b></div><button class="add" data-name="Ninho cremoso" data-price="6">Adicionar <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art maracuja" role="img" aria-label="Geladinho de maracujá"><span>🍋</span></div><div class="product-info"><div><h3>Maracujá</h3><p>Azinho na medida certa</p></div><b>R$ 5,00</b></div><button class="add" data-name="Maracujá" data-price="5">Adicionar <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art limao" role="img" aria-label="Geladinho de limão"><span>🍈</span></div><div class="product-info"><div><h3>Limão</h3><p>Leve e refrescante</p></div><b>R$ 5,00</b></div><button class="add" data-name="Limão" data-price="5">Adicionar <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art pacoca" role="img" aria-label="Geladinho de paçoca"><span>🥜</span></div><div class="product-info"><div><h3>Paçoca</h3><p>Sabor caseiro de amendoim</p></div><b>R$ 6,00</b></div><button class="add" data-name="Paçoca" data-price="6">Adicionar <span>+</span></button></article>
+        <article class="product reveal"><div class="product-art doce-leite" role="img" aria-label="Geladinho de doce de leite"><span>🍮</span></div><div class="product-info"><div><h3>Doce de leite</h3><p>Doce e bem cremoso</p></div><b>R$ 6,00</b></div><button class="add" data-name="Doce de leite" data-price="6">Adicionar <span>+</span></button></article>
       </div>
-      <p class="menu-footnote">Produção caseira • Consulte a disponibilidade dos sabores no WhatsApp.</p>
     </section>
-    <section class="promise">
-      <div class="promise-inner"><span class="promise-icon">♡</span><div><p class="eyebrow">UM CAPRICHO EM CADA SAQUINHO</p><h2>Simples, gostoso e feito com carinho.</h2><p>Escolha, adicione ao carrinho e envie seu pedido. A gente confirma tudo com você pelo WhatsApp.</p></div></div>
-    </section>
+    <section class="order-banner"><div><p class="eyebrow">BATEU VONTADE?</p><h2>Seu geladinho favorito está a poucos cliques.</h2><p>Monte seu pedido e combine a entrega com a gente pelo WhatsApp.</p></div><a class="primary" href="#pedido">Montar meu pedido <span>→</span></a></section>
     <section class="checkout section" id="pedido">
-      <div class="section-head"><div><p class="eyebrow">SÓ FALTA UM PASSO</p><h2>Seu pedido, do seu jeitinho 💖</h2></div></div>
+      <div class="section-head"><div><p class="eyebrow">FINALIZE SEM COMPLICAÇÃO</p><h2>Seu pedido</h2><p class="section-sub">Confira os sabores, informe a entrega e envie para confirmação.</p></div></div>
       <div class="checkout-grid">
-        <div class="cart-panel"><h3>🛍️ Seu carrinho</h3><div id="cart-items" class="empty">Seu carrinho está vazio. Escolha algum sabor!</div><div class="subtotal"><span>Subtotal dos produtos</span><b id="subtotal">R$ 0,00</b></div><div class="delivery-summary"><div><span>Taxa de entrega</span><b id="delivery-fee">A calcular</b></div><div><span>Total estimado</span><b id="grand-total">R$ 0,00</b></div></div><p class="tiny">Entrega de bicicleta: R$ 1,00 por km de rota (ida). A estimativa depende da disponibilidade do mapa e será confirmada no WhatsApp.</p></div>
+        <div class="cart-panel"><div class="panel-heading"><h3>🛍️ Seu carrinho</h3><span id="cart-label">0 itens</span></div><div id="cart-items" class="empty">Seu carrinho está vazio. Escolha um sabor para começar.</div><div class="subtotal"><span>Subtotal dos produtos</span><b id="subtotal">R$ 0,00</b></div><div class="delivery-note"><span>🚲</span><p><b>Entrega a combinar</b><small>A taxa e o prazo serão confirmados pelo WhatsApp conforme seu endereço.</small></p></div><div class="grand-total"><span>Total dos produtos</span><b id="grand-total">R$ 0,00</b></div></div>
         <form id="order-form" class="form-panel">
+          <h3>Para onde vamos levar?</h3>
           <label>Seu nome<input id="customer-name" required maxlength="70" autocomplete="name" placeholder="Como podemos te chamar?"></label>
-          <label>Endereço completo de entrega<textarea id="address" required maxlength="240" rows="3" placeholder="Rua, número, bairro, Fortaleza - CE e ponto de referência"></textarea></label>
-          <button class="calc-delivery" type="button" id="calculate-delivery">Calcular entrega de bicicleta</button>
-          <p id="delivery-status" class="delivery-status" aria-live="polite">Informe o endereço completo e calcule a entrega.</p>
+          <label>Endereço de entrega<textarea id="address" required maxlength="240" rows="3" autocomplete="street-address" placeholder="Rua, número, bairro e ponto de referência"></textarea></label>
           <label>Forma de pagamento<select id="payment" required><option value="">Selecione</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option></select></label>
           <label id="change-wrap" class="hidden">Precisa de troco para quanto?<input id="change" inputmode="decimal" placeholder="Ex.: R$ 50,00"></label>
           <label>Observação (opcional)<textarea id="notes" maxlength="180" rows="2" placeholder="Alguma informação para a entrega?"></textarea></label>
           <button class="primary full" type="submit">Enviar pedido pelo WhatsApp <span>↗</span></button>
-          <p class="tiny">Seu endereço será consultado no serviço de mapas para estimar a rota. Você revisará o pedido no WhatsApp antes de confirmar.</p><p id="form-error" class="error" role="alert"></p>
+          <p class="tiny">Você poderá revisar o pedido e confirmar a taxa de entrega diretamente na conversa.</p><p id="form-error" class="error" role="alert"></p>
         </form>
       </div>
     </section>
   </main>
-  <footer><b>Geladinho Gourmet</b><p>Feito com carinho no Passaré • Fortaleza - CE</p><small>Mapas © OpenStreetMap contributors • Pedidos pelo WhatsApp.</small></footer>
-  <script src="script.js"></script>
+  <a class="whatsapp-float" href="https://wa.me/5585984142009" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp">◔</a>
+  <footer><b>Geladinho Gourmet</b><p>Feito com carinho no Passaré • Fortaleza - CE</p><small>Pedidos e confirmação de entrega pelo WhatsApp.</small></footer>
+  <script src="script.js" defer></script>
 </body>
 </html>
