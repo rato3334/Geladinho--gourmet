@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b3d2e">
+  <meta name="description" content="Geladinhos gourmet feitos com carinho. Peça pelo WhatsApp e receba em casa no Passaré e região.">
+  <title>Geladinho Gourmet | Peça o seu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><span class="brand-mark">❄</span><span>Geladinho <b>Gourmet</b></span></a>
+    <a class="cart-link" href="#pedido">Meu pedido <span id="cart-count">0</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">FEITO COM CARINHO • BEM GELADINHO</p>
+      <h1>Um carinho geladinho<br><em>no seu dia.</em></h1>
+      <p>Escolha seus sabores favoritos e peça pelo WhatsApp. Entregamos de bicicleta no Passaré e região.</p>
+      <a class="primary" href="#sabores">Ver sabores <span>↓</span></a>
+    </section>
+    <section class="products section" id="sabores">
+      <div class="section-head"><div><p class="eyebrow">NOSSO CARDÁPIO</p><h2>Escolha seus sabores</h2></div><p class="muted">Adicione ao carrinho</p></div>
+      <div class="grid">
+        <article class="product"><div class="product-art chocolate"><span>🍫</span></div><div class="product-info"><div><h3>Chocolate</h3><p>Clássico e cremoso</p></div><b>R$ 5,00</b></div><button class="add" data-name="Chocolate" data-price="5">Adicionar ao pedido</button></article>
+        <article class="product"><div class="product-art morango"><span>🍓</span></div><div class="product-info"><div><h3>Morango</h3><p>Docinho e refrescante</p></div><b>R$ 5,00</b></div><button class="add" data-name="Morango" data-price="5">Adicionar ao pedido</button></article>
+        <article class="product"><div class="product-art coco"><span>🥥</span></div><div class="product-info"><div><h3>Coco</h3><p>Sabor suave e especial</p></div><b>R$ 5,00</b></div><button class="add" data-name="Coco" data-price="5">Adicionar ao pedido</button></article>
+        <article class="product"><div class="product-art ninho"><span>🥛</span></div><div class="product-info"><div><h3>Ninho cremoso</h3><p>Queridinho da casa</p></div><b>R$ 6,00</b></div><button class="add" data-name="Ninho cremoso" data-price="6">Adicionar ao pedido</button></article>
+      </div>
+    </section>
+    <section class="checkout section" id="pedido">
+      <div class="section-head"><div><p class="eyebrow">QUASE LÁ</p><h2>Finalize seu pedido</h2></div></div>
+      <div class="checkout-grid">
+        <div class="cart-panel"><h3>Seu carrinho</h3><div id="cart-items" class="empty">Seu carrinho está vazio. Escolha algum sabor!</div><div class="subtotal"><span>Subtotal dos produtos</span><b id="subtotal">R$ 0,00</b></div><p class="tiny">A taxa de entrega será confirmada conforme o endereço e a distância.</p></div>
+        <form id="order-form" class="form-panel">
+          <label>Seu nome<input id="customer-name" required maxlength="70" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+          <label>Endereço completo de entrega<textarea id="address" required maxlength="240" rows="3" placeholder="Rua, número, bairro e ponto de referência"></textarea></label>
+          <label>Forma de pagamento<select id="payment" required><option value="">Selecione</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option></select></label>
+          <label id="change-wrap" class="hidden">Precisa de troco para quanto?<input id="change" inputmode="decimal" placeholder="Ex.: R$ 50,00"></label>
+          <label>Observação (opcional)<textarea id="notes" maxlength="180" rows="2" placeholder="Alguma informação para a entrega?"></textarea></label>
+          <button class="primary full" type="submit">Enviar pedido pelo WhatsApp <span>↗</span></button>
+          <p class="tiny">Você revisará o pedido no WhatsApp. A entrega e a taxa serão confirmadas antes de concluir.</p><p id="form-error" class="error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><b>Geladinho Gourmet</b><p>Feito com carinho no Passaré • Fortaleza - CE</p><small>Pedidos e confirmação pelo WhatsApp.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
