@@ -148,8 +148,8 @@ document.getElementById('order-form').addEventListener('submit',event=>{
   const method=payment.value;
   if(!name||!address||!method){error.textContent='Preencha seu nome, endereço e forma de pagamento.';return;}
   if(!deliveryQuote||deliveryQuote.address!==address){
-    error.textContent='Calcule a taxa de entrega antes de enviar o pedido.';
-    deliveryStatus.textContent='Toque em “Calcular entrega de bicicleta” para estimar a taxa.';
+    error.textContent='A rota ainda não foi calculada. Tente calcular novamente; se o mapa continuar indisponível, fale conosco pelo WhatsApp para confirmar a taxa.';
+    deliveryStatus.textContent='Sem uma rota válida, não vamos inventar a distância nem o preço da entrega.';
     return;
   }
   const subtotal=productTotal();
