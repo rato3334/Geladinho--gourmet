@@ -1,17 +1,32 @@
 'use strict';
 const WHATSAPP_NUMBER = '5585984142009';
+const STORE_ADDRESS = 'Rua Unidos Venceremos, 141, Passaré, Fortaleza, Ceará, Brasil';
+const PRICE_PER_KM = 1;
 const cart = new Map();
 const money = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const countEl=document.getElementById('cart-count');
 const itemsEl=document.getElementById('cart-items');
 const subtotalEl=document.getElementById('subtotal');
+const deliveryFeeEl=document.getElementById('delivery-fee');
+const grandTotalEl=document.getElementById('grand-total');
+const deliveryStatus=document.getElementById('delivery-status');
+const calculateButton=document.getElementById('calculate-delivery');
+let deliveryQuote=null;
+let originCoordinates=null;
+let calculating=false;
+function productTotal(){return [...cart.values()].reduce((s,v)=>s+v.qty*v.price,0);}
+function renderTotals(){
+  const subtotal=productTotal();
+  subtotalEl.textContent=money(subtotal);
+  deliveryFeeEl.textContent=deliveryQuote?money(deliveryQuote.fee):'A calcular';
+  grandTotalEl.textContent=money(subtotal+(deliveryQuote?deliveryQuote.fee:0));
+}
 function renderCart(){
   const entries=[...cart.entries()];
   const count=entries.reduce((s,[,v])=>s+v.qty,0);
-  const total=entries.reduce((s,[,v])=>s+v.qty*v.price,0);
-  countEl.textContent=count;subtotalEl.textContent=money(total);
+  countEl.textContent=count;
   countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');
-  if(!entries.length){itemsEl.className='empty';itemsEl.textContent='Seu carrinho está vazio. Escolha algum sabor!';return;}
+  if(!entries.length){itemsEl.className='empty';itemsEl.textContent='Seu carrinho está vazio. Escolha algum sabor!';renderTotals();return;}
   itemsEl.className='';itemsEl.replaceChildren();
   for(const [name,item] of entries){
     const row=document.createElement('div');row.className='cart-row cart-row-enter';
@@ -24,6 +39,13 @@ function renderCart(){
     plus.addEventListener('click',()=>{item.qty++;renderCart();});
     controls.append(minus,qty,plus);row.append(label,controls);itemsEl.append(row);
   }
+  renderTotals();
+}
+function invalidateDeliveryQuote(){
+  deliveryQuote=null;
+  renderTotals();
+  deliveryStatus.textContent='Endereço alterado. Calcule novamente a entrega.';
+  deliveryStatus.classList.remove('success');
 }
 document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{
   const name=btn.dataset.name,price=Number(btn.dataset.price);
@@ -32,19 +54,90 @@ document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>
   const old=btn.innerHTML;btn.innerHTML='Adicionado! <span>✓</span>';btn.classList.add('added');
   window.setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('added');},1100);
 }));
+const addressInput=document.getElementById('address');
+addressInput.addEventListener('input',()=>{if(deliveryQuote)invalidateDeliveryQuote();});
 const payment=document.getElementById('payment');
 payment.addEventListener('change',()=>document.getElementById('change-wrap').classList.toggle('hidden',payment.value!=='Dinheiro'));
+async function geocodeAddress(query,preferPassare=false){
+  const url='https://photon.komoot.io/api/?q='+encodeURIComponent(query)+'&limit=8&lang=pt';
+  const response=await fetch(url,{headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('O serviço de busca de endereços está indisponível.');
+  const data=await response.json();
+  const features=(data.features||[]).filter(f=>{
+    const p=f.properties||{};
+    const text=[p.city,p.county,p.state,p.country,p.name,p.district].filter(Boolean).join(' ').toLowerCase();
+    return text.includes('fortaleza')||text.includes('ceará')||text.includes('ceara');
+  });
+  if(!features.length)throw new Error('Não encontrei esse endereço em Fortaleza. Confira rua, número e bairro.');
+  if(preferPassare){
+    const passare=features.find(f=>JSON.stringify(f.properties||{}).toLowerCase().includes('passaré')||JSON.stringify(f.properties||{}).toLowerCase().includes('passare'));
+    if(passare)return passare.geometry.coordinates;
+  }
+  const selected=features[0];
+  return selected.geometry.coordinates;
+}
+async function getOrigin(){
+  if(originCoordinates)return originCoordinates;
+  originCoordinates=await geocodeAddress(STORE_ADDRESS,true);
+  return originCoordinates;
+}
+async function calculateDelivery(){
+  if(calculating)return;
+  const destinationText=addressInput.value.trim();
+  if(destinationText.length<10){
+    deliveryStatus.textContent='Digite rua, número, bairro e Fortaleza - CE para calcular.';
+    deliveryStatus.classList.remove('success');return;
+  }
+  calculating=true;calculateButton.disabled=true;calculateButton.textContent='Calculando rota...';
+  deliveryStatus.textContent='Localizando os endereços e procurando uma rota de bicicleta...';
+  deliveryStatus.classList.remove('success');
+  try{
+    const [origin,destination]=await Promise.all([
+      getOrigin(),
+      geocodeAddress(destinationText+', Fortaleza, Ceará, Brasil')
+    ]);
+    const routeResponse=await fetch('https://valhalla1.openstreetmap.de/route',{
+      method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({
+        locations:[{lon:origin[0],lat:origin[1]},{lon:destination[0],lat:destination[1]}],
+        costing:'bicycle',units:'kilometers',directions_options:{units:'kilometers'}
+      })
+    });
+    if(!routeResponse.ok)throw new Error('Não consegui calcular a rota de bicicleta agora. Tente novamente mais tarde.');
+    const routeData=await routeResponse.json();
+    const distance=Number(routeData.trip&&routeData.trip.summary&&routeData.trip.summary.length);
+    if(!Number.isFinite(distance)||distance<=0)throw new Error('O mapa não retornou uma distância válida para esse endereço.');
+    const fee=Math.round(distance*PRICE_PER_KM*100)/100;
+    deliveryQuote={distance,fee,address:destinationText};
+    renderTotals();
+    deliveryStatus.textContent='Rota de bicicleta: '+distance.toFixed(2).replace('.',',')+' km • Entrega: '+money(fee)+'. Valor estimado, sujeito à confirmação.';
+    deliveryStatus.classList.add('success');
+  }catch(error){
+    deliveryQuote=null;renderTotals();
+    deliveryStatus.textContent=(error&&error.message?error.message:'Falha ao calcular a rota')+' A taxa será confirmada pelo WhatsApp.';
+    deliveryStatus.classList.remove('success');
+  }finally{
+    calculating=false;calculateButton.disabled=false;calculateButton.textContent='Calcular entrega de bicicleta';
+  }
+}
+calculateButton.addEventListener('click',calculateDelivery);
 document.getElementById('order-form').addEventListener('submit',event=>{
   event.preventDefault();
   const error=document.getElementById('form-error');error.textContent='';
   if(!cart.size){error.textContent='Adicione pelo menos um produto ao carrinho.';return;}
   const name=document.getElementById('customer-name').value.trim();
-  const address=document.getElementById('address').value.trim();
+  const address=addressInput.value.trim();
   const method=payment.value;
   if(!name||!address||!method){error.textContent='Preencha seu nome, endereço e forma de pagamento.';return;}
-  const total=[...cart.values()].reduce((s,v)=>s+v.qty*v.price,0);
+  if(!deliveryQuote||deliveryQuote.address!==address){
+    error.textContent='Calcule a taxa de entrega antes de enviar o pedido.';
+    deliveryStatus.textContent='Toque em “Calcular entrega de bicicleta” para estimar a taxa.';
+    return;
+  }
+  const subtotal=productTotal();
+  const grandTotal=subtotal+deliveryQuote.fee;
   const lines=[...cart.entries()].map(([n,v])=>'• '+v.qty+'x '+n+': '+money(v.qty*v.price));
-  const msg=['Olá! Quero fazer um pedido:','',...lines,'','Subtotal dos produtos: '+money(total),'Entrega: confirmar conforme endereço','Nome: '+name,'Endereço de entrega: '+address,'Pagamento: '+method,method==='Dinheiro'&&document.getElementById('change').value.trim()?'Troco para: '+document.getElementById('change').value.trim():'',document.getElementById('notes').value.trim()?'Observação: '+document.getElementById('notes').value.trim():'','','Por favor, confirme a taxa de entrega e o total final.'].filter(Boolean).join('\n');
+  const msg=['Olá! Quero fazer um pedido:','',...lines,'','Subtotal dos produtos: '+money(subtotal),'Distância estimada de bicicleta (ida): '+deliveryQuote.distance.toFixed(2).replace('.',',')+' km','Taxa de entrega estimada (R$ 1,00/km): '+money(deliveryQuote.fee),'Total estimado: '+money(grandTotal),'','Nome: '+name,'Endereço de entrega: '+address,'Pagamento: '+method,method==='Dinheiro'&&document.getElementById('change').value.trim()?'Troco para: '+document.getElementById('change').value.trim():'',document.getElementById('notes').value.trim()?'Observação: '+document.getElementById('notes').value.trim():'','','Por favor, confirme o endereço, a taxa e o total final.'].filter(Boolean).join('\n');
   const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
   window.open(url,'_blank','noopener,noreferrer');
 });
