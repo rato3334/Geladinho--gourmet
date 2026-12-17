@@ -10,10 +10,11 @@ function renderCart(){
   const count=entries.reduce((s,[,v])=>s+v.qty,0);
   const total=entries.reduce((s,[,v])=>s+v.qty*v.price,0);
   countEl.textContent=count;subtotalEl.textContent=money(total);
+  countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');
   if(!entries.length){itemsEl.className='empty';itemsEl.textContent='Seu carrinho está vazio. Escolha algum sabor!';return;}
   itemsEl.className='';itemsEl.replaceChildren();
   for(const [name,item] of entries){
-    const row=document.createElement('div');row.className='cart-row';
+    const row=document.createElement('div');row.className='cart-row cart-row-enter';
     const label=document.createElement('span');label.textContent=name+' — '+money(item.price);
     const controls=document.createElement('div');controls.className='qty';
     const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Remover uma unidade de '+name);
@@ -26,8 +27,10 @@ function renderCart(){
 }
 document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{
   const name=btn.dataset.name,price=Number(btn.dataset.price);
+  if(!name||!Number.isFinite(price)||price<=0)return;
   const item=cart.get(name)||{price,qty:0};item.qty++;cart.set(name,item);renderCart();
-  btn.textContent='Adicionado ✓';setTimeout(()=>btn.textContent='Adicionar ao pedido',900);
+  const old=btn.innerHTML;btn.innerHTML='Adicionado! <span>✓</span>';btn.classList.add('added');
+  window.setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('added');},1100);
 }));
 const payment=document.getElementById('payment');
 payment.addEventListener('change',()=>document.getElementById('change-wrap').classList.toggle('hidden',payment.value!=='Dinheiro'));
@@ -45,4 +48,9 @@ document.getElementById('order-form').addEventListener('submit',event=>{
   const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
   window.open(url,'_blank','noopener,noreferrer');
 });
+const observer=('IntersectionObserver' in window)?new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});
+},{threshold:.12,rootMargin:'0px 0px -35px 0px'}):null;
+if(observer)document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));
 renderCart();
