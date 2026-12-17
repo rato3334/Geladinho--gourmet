@@ -2,6 +2,7 @@
 const WHATSAPP_NUMBER='5585984142009';
 const PIX_PAYLOAD='00020126450014BR.GOV.BCB.PIX0123elias123games@gmail.com5204000053039865802BR5925Joselina Isidorio Andrade6009SAO PAULO62140510kS5S6tkXoe6304A690';
 const cart=new Map();
+const PRICE_MAP={'Chocolate':5,'Morango':5,'Coco':5,'Ninho cremoso':6,'Maracujá':5,'Limão':5,'Paçoca':6,'Doce de leite':6};
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const countEl=document.getElementById('cart-count');
 const labelEl=document.getElementById('cart-label');
@@ -29,12 +30,40 @@ function renderCart(){
  }
  renderTotals();
 }
-document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{
+document.querySelectorAll('.add[data-name]').forEach(btn=>btn.addEventListener('click',()=>{
  const name=btn.dataset.name,price=Number(btn.dataset.price);if(!name||!Number.isFinite(price)||price<=0)return;
  const item=cart.get(name)||{price,qty:0};item.qty++;cart.set(name,item);renderCart();
  const original=btn.textContent;btn.textContent='Adicionado ✓';btn.classList.add('added');
  window.setTimeout(()=>{btn.textContent=original;btn.classList.remove('added');},1000);
 }));
+
+const searchInput=document.getElementById('product-search');
+let activeFilter='todos';
+function filterProducts(){
+ const q=(searchInput?.value||'').trim().toLocaleLowerCase('pt-BR');
+ document.querySelectorAll('.product').forEach(card=>{
+  const name=card.querySelector('h3')?.textContent.toLocaleLowerCase('pt-BR')||'';
+  const price=Number(card.querySelector('.add')?.dataset.price);
+  card.hidden=!(name.includes(q)&&(activeFilter==='todos'||(activeFilter==='5'?price===5:price===6)));
+ });
+}
+searchInput?.addEventListener('input',filterProducts);
+document.querySelectorAll('.filter-chip').forEach(chip=>chip.addEventListener('click',()=>{
+ activeFilter=chip.dataset.filter;
+ document.querySelectorAll('.filter-chip').forEach(item=>item.classList.toggle('active',item===chip));
+ filterProducts();
+}));
+const comboSelects=[...document.querySelectorAll('.combo-flavor')];
+function updateComboTotal(){document.getElementById('combo-total').textContent=money(comboSelects.reduce((sum,select)=>sum+(PRICE_MAP[select.value]||0),0));}
+comboSelects.forEach(select=>select.addEventListener('change',updateComboTotal));
+document.getElementById('add-combo')?.addEventListener('click',()=>{
+ comboSelects.forEach(select=>{const name=select.value,price=PRICE_MAP[name];const item=cart.get(name)||{price,qty:0};item.qty++;cart.set(name,item);});
+ renderCart();
+ document.getElementById('add-combo').textContent='Combo adicionado ✓';
+ window.setTimeout(()=>{document.getElementById('add-combo').textContent='Adicionar combo ao carrinho ＋';},1300);
+});
+updateComboTotal();
+
 const payment=document.getElementById('payment');
 function renderPixPanel(){
  const panel=document.getElementById('pix-panel');
