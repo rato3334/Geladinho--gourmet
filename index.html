@@ -18,7 +18,7 @@
 <body>
   <header class="top">
     <a class="brand" href="#inicio" aria-label="Geladinho Gourmet - início"><span class="brand-mark">❄</span><span>Geladinho <b>Gourmet</b></span></a>
-    <nav class="nav" aria-label="Navegação principal"><a href="#sabores">Cardápio</a><a href="#sobre">Por que escolher?</a></nav>
+    <nav class="nav" aria-label="Navegação principal"><a href="#sabores">Sabores</a><a href="#monte-combo">Combos</a><a href="#clube">Clube</a><a href="#duvidas">Dúvidas</a></nav>
     <a class="cart-link" href="#pedido">Meu pedido <span id="cart-count" aria-live="polite">0</span></a>
   </header>
   <main id="inicio">
@@ -43,7 +43,7 @@
       <div><span class="benefit-icon">✓</span><p><b>Pedido fácil</b><small>Direto pelo WhatsApp</small></p></div>
     </section>
     <section class="products section" id="sabores">
-      <div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU FAVORITO</p><h2>Nosso cardápio</h2><p class="section-sub">Sabores simples, gostosos e feitos para matar a vontade.</p></div><span class="menu-count">08 sabores</span></div>
+      <div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU FAVORITO</p><h2>Nosso cardápio</h2><p class="section-sub">Descubra seu próximo favorito. Toque em adicionar para montar seu pedido.</p><label class="catalog-search"><span>⌕</span><input id="product-search" type="search" placeholder="Buscar um sabor..." aria-label="Buscar sabor"></label></div><span class="menu-count">08 sabores</span></div><div class="filter-chips"><button class="filter-chip active" type="button" data-filter="todos">Todos</button><button class="filter-chip" type="button" data-filter="5">Até R$ 5</button><button class="filter-chip" type="button" data-filter="6">Especiais</button></div>
       <div class="grid">
         <article class="product reveal"><div class="product-art chocolate" role="img" aria-label="Geladinho de chocolate"><span>🍫</span><small>CLÁSSICO</small></div><div class="product-info"><div><h3>Chocolate</h3><p>Cremoso e irresistível</p></div><b>R$ 5,00</b></div><button class="add" data-name="Chocolate" data-price="5">Adicionar <span>+</span></button></article>
         <article class="product reveal"><div class="product-art morango" role="img" aria-label="Geladinho de morango"><span>🍓</span></div><div class="product-info"><div><h3>Morango</h3><p>Docinho e frutado</p></div><b>R$ 5,00</b></div><button class="add" data-name="Morango" data-price="5">Adicionar <span>+</span></button></article>
@@ -55,6 +55,21 @@
         <article class="product reveal"><div class="product-art doce-leite" role="img" aria-label="Geladinho de doce de leite"><span>🍮</span></div><div class="product-info"><div><h3>Doce de leite</h3><p>Doce e bem cremoso</p></div><b>R$ 6,00</b></div><button class="add" data-name="Doce de leite" data-price="6">Adicionar <span>+</span></button></article>
       </div>
     </section>
+
+    <section class="combo-section section" id="monte-combo">
+      <div class="combo-card reveal">
+        <div class="combo-copy"><p class="eyebrow">DO SEU JEITO</p><h2>Seu combo, suas regras.</h2><p>Escolha quatro geladinhos entre os sabores disponíveis. O total é calculado pelos preços individuais, sem taxa escondida.</p><div class="combo-total">Total do combo <strong id="combo-total">R$ 20,00</strong></div><button class="primary" id="add-combo" type="button">Adicionar combo ao carrinho <span>＋</span></button><p class="tiny">O valor muda conforme os sabores escolhidos.</p></div>
+        <div class="combo-picks">
+          <label>1º sabor<select class="combo-flavor"><option>Chocolate</option><option>Morango</option><option>Coco</option><option>Ninho cremoso</option><option>Maracujá</option><option>Limão</option><option>Paçoca</option><option>Doce de leite</option></select></label>
+          <label>2º sabor<select class="combo-flavor"><option>Morango</option><option>Chocolate</option><option>Coco</option><option>Ninho cremoso</option><option>Maracujá</option><option>Limão</option><option>Paçoca</option><option>Doce de leite</option></select></label>
+          <label>3º sabor<select class="combo-flavor"><option>Coco</option><option>Chocolate</option><option>Morango</option><option>Ninho cremoso</option><option>Maracujá</option><option>Limão</option><option>Paçoca</option><option>Doce de leite</option></select></label>
+          <label>4º sabor<select class="combo-flavor"><option>Ninho cremoso</option><option>Chocolate</option><option>Morango</option><option>Coco</option><option>Maracujá</option><option>Limão</option><option>Paçoca</option><option>Doce de leite</option></select></label>
+        </div>
+      </div>
+    </section>
+    <section class="club-section section" id="clube"><div class="club-card reveal"><span class="club-icon">✦</span><div><p class="eyebrow">UMA PAUSA MAIS GOSTOSA</p><h2>Clube do Geladinho</h2><p>Estamos preparando novidades, combos sazonais e vantagens para clientes frequentes. Por enquanto, acompanhe as novidades pelo WhatsApp — sem cadastro ou promessa de pontos que ainda não existem.</p><a class="primary" href="https://wa.me/5585984142009?text=Quero%20saber%20das%20novidades%20do%20Geladinho%20Gourmet" target="_blank" rel="noopener">Quero receber novidades <span>↗</span></a></div></div></section>
+    <section class="how-section section" id="como-pedir"><div class="section-head"><div><p class="eyebrow">SEM COMPLICAÇÃO</p><h2>Como pedir</h2><p class="section-sub">Do sabor escolhido até a entrega, tudo explicado.</p></div></div><div class="how-grid"><article class="how-step"><b>01</b><h3>Escolha seus sabores</h3><p>Explore o cardápio e adicione quantos quiser ao carrinho.</p></article><article class="how-step"><b>02</b><h3>Informe a entrega</h3><p>Deixe seu nome e endereço. A taxa e o prazo são combinados pelo WhatsApp.</p></article><article class="how-step"><b>03</b><h3>Confirme e pague</h3><p>Escolha Pix ou dinheiro e confira os detalhes antes de finalizar.</p></article></div></section>
+    <section class="faq-section section" id="duvidas"><div class="section-head"><div><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Dúvidas frequentes</h2></div></div><div class="faq-list"><details><summary>Quais formas de pagamento são aceitas?</summary><p>Pix ou dinheiro. No Pix, confira o nome da recebedora no aplicativo do banco antes de confirmar.</p></details><details><summary>Quanto custa a entrega?</summary><p>A taxa e o prazo dependem do endereço e são confirmados pelo WhatsApp antes de fechar o pedido.</p></details><details><summary>Posso escolher os sabores do combo?</summary><p>Sim! Use a área “Seu combo, suas regras” para escolher quatro unidades.</p></details><details><summary>Posso retirar no local?</summary><p>No momento, trabalhamos somente com entrega.</p></details></div></section>
     <section class="order-banner"><div><p class="eyebrow">BATEU VONTADE?</p><h2>Seu geladinho favorito está a poucos cliques.</h2><p>Monte seu pedido e combine a entrega com a gente pelo WhatsApp.</p></div><a class="primary" href="#pedido">Montar meu pedido <span>→</span></a></section>
     <section class="checkout section" id="pedido">
       <div class="section-head"><div><p class="eyebrow">FINALIZE SEM COMPLICAÇÃO</p><h2>Seu pedido</h2><p class="section-sub">Confira os sabores, informe a entrega e envie para confirmação.</p></div></div>
@@ -74,7 +89,7 @@
     </section>
   </main>
   <a class="whatsapp-float" href="https://wa.me/5585984142009" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp">◔</a>
-  <footer><b>Geladinho Gourmet</b><p>Feito com carinho no Passaré • Fortaleza - CE</p><small>Pedidos e confirmação de entrega pelo WhatsApp.</small></footer>
+  <footer><b>Geladinho Gourmet</b><p>Feito com carinho no Passaré • Fortaleza - CE</p><div class="footer-links"><a href="#sabores">Cardápio</a><a href="#monte-combo">Combos</a><a href="#duvidas">Dúvidas</a><a href="https://wa.me/5585984142009" target="_blank" rel="noopener">WhatsApp</a></div><small>Pedidos e confirmação de entrega pelo WhatsApp.</small></footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="script.js" defer></script>
 </body>
