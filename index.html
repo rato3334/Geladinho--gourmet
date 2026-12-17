@@ -64,8 +64,8 @@
           <h3>Para onde vamos levar?</h3>
           <label>Seu nome<input id="customer-name" required maxlength="70" autocomplete="name" placeholder="Como podemos te chamar?"></label>
           <label>Endereço de entrega<textarea id="address" required maxlength="240" rows="3" autocomplete="street-address" placeholder="Rua, número, bairro e ponto de referência"></textarea></label>
-          <label>Forma de pagamento<select id="payment" required><option value="">Selecione</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option></select></label>
-          <label id="change-wrap" class="hidden">Precisa de troco para quanto?<input id="change" inputmode="decimal" placeholder="Ex.: R$ 50,00"></label>
+          <label>Forma de pagamento<select id="payment" required><option value="">Selecione</option><option value="PixSite">Pix pelo QR Code no site</option><option value="PixWhatsApp">Pix pelo WhatsApp</option><option value="Dinheiro">Dinheiro</option></select></label>
+          <div id="pix-panel" class="pix-panel hidden"><b>Pagamento via Pix</b><p>Escaneie o QR Code ou copie o código Pix. Como a entrega é combinada pelo WhatsApp, confirme a taxa e o total final antes de informar o valor no aplicativo do banco.</p><div id="pix-qr" class="pix-qr" aria-label="QR Code Pix"></div><button id="copy-pix" class="add" type="button">Copiar código Pix</button><p id="pix-copy-status" class="tiny" aria-live="polite"></p><small>Recebedora: Joselina Isidorio Andrade. Confira o nome no aplicativo do banco antes de pagar.</small></div><label id="change-wrap" class="hidden">Precisa de troco para quanto?<input id="change" inputmode="decimal" placeholder="Ex.: R$ 50,00"></label>
           <label>Observação (opcional)<textarea id="notes" maxlength="180" rows="2" placeholder="Alguma informação para a entrega?"></textarea></label>
           <button class="primary full" type="submit">Enviar pedido pelo WhatsApp <span>↗</span></button>
           <p class="tiny">Você poderá revisar o pedido e confirmar a taxa de entrega diretamente na conversa.</p><p id="form-error" class="error" role="alert"></p>
@@ -75,6 +75,7 @@
   </main>
   <a class="whatsapp-float" href="https://wa.me/5585984142009" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp">◔</a>
   <footer><b>Geladinho Gourmet</b><p>Feito com carinho no Passaré • Fortaleza - CE</p><small>Pedidos e confirmação de entrega pelo WhatsApp.</small></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
